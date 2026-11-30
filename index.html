@@ -371,9 +371,10 @@ footer a{color:#fff}
   .tabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible}
   .tabs button{min-height:50px;padding:0 8px;white-space:normal}
   .f-grid2{grid-template-columns:1fr}
-  .mbar{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:150;padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+  .mbar{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:150;padding:8px 12px calc(8px + env(safe-area-inset-bottom));
     background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 18px -10px rgba(10,33,66,.35);transition:transform .25s var(--ease)}
   .mbar .btn{min-height:50px;padding:0 8px;font-size:var(--fs-cap);gap:6px}
+  html[data-tel="on"] .mbar{grid-template-columns:1.4fr 1fr 1fr}   /* 전화가 개통되면 가운데에 전화 버튼이 들어가 세 칸 */
   .mbar.off{transform:translateY(110%)}
   body{padding-bottom:76px}
 }
@@ -634,11 +635,7 @@ footer a{color:#fff}
         <p class="c-top">가장 빠른 방법은 견적 요청서입니다. <a class="btn btn-blue btn-sm" href="#quote" data-go-quote>요청서 쓰기</a></p>
         <dl>
           <div class="c-row"><span class="c-ic"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span>
-            <div><dt>이메일</dt><dd><b>kjw0402000@gmail.com</b>
-              <div class="c-acts">
-                <button type="button" class="btn btn-line btn-sm" data-copy="kjw0402000@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>메일 복사</button>
-                <span class="copied" role="status"></span>
-              </div></dd></div></div>
+            <div><dt>이메일</dt><dd><b>kjw0402000@gmail.com</b></dd></div></div>
           <div class="c-row"><span class="c-ic"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span>
             <div><dt>전화</dt><dd><b data-tel-slot><span class="pend">대표전화 개통 준비 중</span></b>
               <p class="foot" data-when="mail">개통 전까지는 요청서·이메일로 받습니다.</p></dd></div></div>
@@ -698,8 +695,7 @@ footer a{color:#fff}
 
 <!-- ═══ 휴대폰 하단 버튼 띠 ═══ 견적 요청서가 화면에 보이는 동안은 숨김 -->
 <nav class="mbar" aria-label="빠른 문의">
-  <a class="btn btn-blue" href="#quote" data-go-quote><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg>견적 요청</a>
-  <button type="button" class="btn btn-line" data-copy="kjw0402000@gmail.com" data-copied="이메일 주소(kjw0402000@gmail.com)를 복사했습니다" data-mbar-mail><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>메일 복사</button>
+  <a class="btn btn-blue" href="#quote" data-go-quote data-mbar-first><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg>견적 요청</a>
   <a class="btn btn-line" href="#contact"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>위치</a>
 </nav>
 
@@ -816,8 +812,8 @@ var SITE = {
     el.innerHTML = telOn ? '<a class="tel" href="tel:' + digits + '">' + esc(tel) + '</a>' : '<span class="pend">대표전화 개통 준비 중</span>';
   });
   if (telOn) {
-    var mb = document.querySelector('.mbar [data-mbar-mail]');   /* 전화가 개통되면 휴대폰 아래 띠의 '이메일 복사' 자리를 '전화'로 */
-    if (mb) { var ta = document.createElement('a'); ta.className = mb.className; ta.href = 'tel:' + digits; ta.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>전화'; mb.parentNode.replaceChild(ta, mb); }
+    var mb = document.querySelector('.mbar [data-mbar-first]');   /* 전화가 개통되면 휴대폰 아래 띠의 '견적 요청' 옆(가운데)에 '전화' 버튼을 넣음 */
+    if (mb) { var ta = document.createElement('a'); ta.className = 'btn btn-line'; ta.href = 'tel:' + digits; ta.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>전화'; mb.parentNode.insertBefore(ta, mb.nextElementSibling); }
   }
 
   /* ── 날짜 읽기 (YYYY.MM.DD) ── */
